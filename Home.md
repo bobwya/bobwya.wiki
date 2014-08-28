@@ -2,7 +2,7 @@ Gentoo Overlay containing various packages I have been unable to find @ [Gentoo 
 
 * app-crypt/chntpw : [Offline NT Password & Registry Editor.](http://pogostick.net/~pnh/ntpasswd/)
 * app-emulation/playonlinux : [PlayOnLinux - Wine GUI Frontend.](http://www.playonlinux.com/en/)
-* app-office/wps-office : [Kingsoft Office. (**binary proprietary**)](http://wps-community.org/) *binary*
+* app-office/wps-office : [Kingsoft Office. (**binary proprietary**)](http://wps-community.org/)
 * games-fps/dhewm3 : [Doom 3 GPL source modification.](https://github.com/dhewm/dhewm3)
 * kde-misc/kmozillahelper : 
 * media-tv/freetuxtv : [freetuxtv GTK+ WebTV and Web Radio player for Linux.](https://code.google.com/p/freetuxtv/)
