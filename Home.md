@@ -13,7 +13,6 @@ Gentoo Overlay containing various packages I have been unable to find @ [Gentoo 
 * net-p2p/syncthing : [Syncthing replaces proprietary sync and cloud services with something open, trustworthy and decentralized.](http://syncthing.net/)
 * sys-apps/uksmstat : [Simple tool to monitor and control UKSM.](https://github.com/pfactum/uksmtools/tree/master/uksmstat)
 * www-client/firefox : [Firefox with OpenSUSE Patchset for better KDE Desktop integration.](http://www.rosenauer.org/hg/mozilla/)
-* www-client/qupzilla : [Qupzilla Qt4 Browser with KDE **kget** integration patch.](http://www.qupzilla.com/)
 
 Credit to the [Arch AUR firefox-kde-opensuse](https://aur.archlinux.org/packages/firefox-kde-opensuse/) PKGBUILD script used as the main basis for the Firefox OpenSUSE KDE ebuild.
 
