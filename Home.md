@@ -1,5 +1,6 @@
 Gentoo Overlay containing various packages I have been unable to find @ [Gentoo Portage Overlays](gpo.zugaina.org) website or elsewhere on the Internet/Github. Testing and updating of these ebuild package build scripts is irregular. So YMMV - you have been warned!
 
+* app-backup/fsarchiver : [Flexible filesystem archiver for backup and deployment tool.](http://www.fsarchiver.org)
 * app-crypt/chntpw : [Offline NT Password & Registry Editor.](http://pogostick.net/~pnh/ntpasswd/)
 * app-emulation/playonlinux : [PlayOnLinux - Wine GUI Frontend.](http://www.playonlinux.com/en/)
 * app-office/wps-office-bin : [Kingsoft Office. (**binary proprietary**)](http://wps-community.org/)
