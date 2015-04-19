@@ -3,7 +3,7 @@ Gentoo Overlay containing various packages I have been unable to find @ [Gentoo 
 * app-backup/fsarchiver : [Flexible filesystem archiver for backup and deployment tool.](http://www.fsarchiver.org)
 * app-crypt/chntpw : [Offline NT Password & Registry Editor.](http://pogostick.net/~pnh/ntpasswd/)
 * app-office/libreoffice : [LibreOffice, a full office productivity suite.](http://www.libreoffice.org)
-* games-fps/dhewm3 : [Doom 3 GPL source modification (supports SDL-2 & EAX).](https://github.com/dhewm/dhewm3)
+* games-fps/dhewm3 : [Doom 3 GPL source modification (supports SDL-2 & EAX audio).](https://github.com/dhewm/dhewm3)
 * kde-misc/kmozillahelper : [Helper application that allows Mozilla Firefox to use KDE file dialogs, file associations, protocol handlers and other KDE integration features.](https://gitorious.org/firefox-kde-opensuse/firefox-kde-opensuse/source/7286aa509b3aff23362b2bca29a283f2c12082b6:kmozillahelper)
 * media-tv/freetuxtv : [freetuxtv GTK+ WebTV and Web Radio player for Linux.](https://code.google.com/p/freetuxtv/)
 * media-video/filebot-bin : [FileBot tool for organizing and renaming your movies, tv shows or anime, and music. (**java jar**)](http://www.filebot.net/)
