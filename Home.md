@@ -9,7 +9,7 @@ Gentoo Overlay containing various packages I have been unable to find @ [Gentoo 
 * media-video/filebot-bin : [FileBot tool for organizing and renaming your movies, tv shows or anime, and music. (**java jar**)](http://www.filebot.net/)
 * media-video/handbrake : [Handbrake A/V Conversion Tool](http://sourceforge.net/projects/handbrake/)
 * net-misc/teamviewer : [TeamViewer is a proprietary computer software package for remote control, desktop sharing, online meetings, web conferencing and file transfer between computers. (**binary proprietary** / **Wine wrapper**)](http://www.teamviewer.com/en/index.aspx)
-* net-p2p/btsync-bin : [BitTorrent Sync uses advanced peer-to-peer technology to share files between devices. (**binary proprietary**)](http://www.bittorrent.com/sync)
+* net-p2p/btsync : [BitTorrent Sync uses advanced peer-to-peer technology to share files between devices. (**binary proprietary**)](http://www.bittorrent.com/sync)
 * net-p2p/syncthing : [Syncthing replaces proprietary sync and cloud services with something open, trustworthy and decentralized.](http://syncthing.net/)
 * sys-apps/uksmstat : [Simple tool to monitor and control UKSM.](https://github.com/pfactum/uksmtools/tree/master/uksmstat)
 * www-client/firefox-kde-opensuse : [Firefox with OpenSUSE Patchset for better KDE Desktop integration.](http://www.rosenauer.org/hg/mozilla/)
