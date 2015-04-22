@@ -9,6 +9,7 @@ Gentoo Overlay containing various packages I have been unable to find @ [Gentoo 
 * media-tv/freetuxtv : [freetuxtv GTK+ WebTV and Web Radio player for Linux.](https://code.google.com/p/freetuxtv/)
 * media-video/filebot-bin : [FileBot tool for organizing and renaming your movies, tv shows or anime, and music. (**java jar**)](http://www.filebot.net/)
 * media-video/handbrake : [Handbrake A/V Conversion Tool](http://sourceforge.net/projects/handbrake/)
+* net-misc/fatrat : [Open source download manager for Linux written in C++ and built on top of the Qt 4 library.](http://fatrat.dolezel.info/)
 * net-misc/teamviewer : [TeamViewer is a proprietary computer software package for remote control, desktop sharing, online meetings, web conferencing and file transfer between computers. (**binary proprietary** / **Wine wrapper**)](http://www.teamviewer.com/en/index.aspx)
 * net-p2p/btsync : [BitTorrent Sync uses advanced peer-to-peer technology to share files between devices. (**binary proprietary**)](http://www.bittorrent.com/sync)
 * net-p2p/syncthing : [Syncthing replaces proprietary sync and cloud services with something open, trustworthy and decentralized.](http://syncthing.net/)
