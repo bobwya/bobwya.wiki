@@ -1,6 +1,7 @@
 Gentoo Overlay containing various packages I have been unable to find @ [Gentoo Portage Overlays](gpo.zugaina.org) website (or elsewhere on-line). Testing and updating of these ebuild package build scripts is a bit irregular. So YMMV - you have been warned!
 
 * app-backup/fsarchiver : [Flexible filesystem archiver for backup and deployment tool.](http://www.fsarchiver.org)
+* app-benchmarks/i7z : [Intel i7 (and now i3, i5) CPU reporting tool for Linux.](https://github.com/bobwya/i7z)
 * app-crypt/chntpw : [Offline NT Password & Registry Editor.](http://pogostick.net/~pnh/ntpasswd/)
 * app-office/libreoffice : [LibreOffice, a full office productivity suite.](http://www.libreoffice.org)
 * dev-cpp/pion : [C++ framework for building lightweight HTTP interfaces.](https://github.com/splunk/pion)
