@@ -134,8 +134,9 @@ lrwxrwxrwx 1 root root  63 11.07.2017 15:08 wine-2.0-msi-deferred-action-handlin
 -rwxr-xr-x 1 root root 781 11.07.2017 15:10 wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch*
 ```
 
-Here a rebased ```wine-2.0-msi-deferred-action-handling.patch``` is applied (using a symbolic link to the original copy) to version **2.11** of the **wine-staging** package (```=app-emulation/wine-staging-2.11```).  
-The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to version **2.11** of the **wine-staging** package (```=app-emulation/wine-staging-2.11```).
+Here the 2 **User patches** are only applied to version **2.11** of the **wine-staging** package.  
+The rebased ```wine-2.0-msi-deferred-action-handling.patch``` is applied, using a symbolic link to the original copy of the patch, to: ```=app-emulation/wine-staging-2.11```  
+The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to: ```=app-emulation/wine-staging-2.11```
 
 **********************************************************************************************************************
 ## Differentiating Factors... AKA "you've just copied the Gentoo ebuilds to your Overlay - right?!!"
