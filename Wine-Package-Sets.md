@@ -49,8 +49,6 @@ Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main 
 ## User patching with Multislot Wine
 
 As with most Gentoo packages the newer Multi-slot Wine packages support **User patches**. But now multiple versions of the same Wine package can be installed simultaneously.  
-It is recommended to group Multi-slot Wine **User patches** into a globally common set.  
-Version-specific (single version and version range) **User patches** should be seperated off and stored into slot-specific package version matching directories.
 
 As an extreme (!!) example:
 
@@ -122,11 +120,26 @@ drwxr-xr-x 2 root root 4.0K 11.07.2017 15:03 wine-vanilla:2.9/
 drwxr-xr-x 2 root root 4.0K 22.07.2017 17:48 wine-vanilla:9999/
 ```
 
-Where the directory ```/etc/portage/patches/app-emulation/wine-staging``` holds patches common to all versions of the package **wine-staging**.   
-The directory ```/etc/portage/patches/app-emulation/wine-vanilla``` holds patches common to all versions of the package **wine-vanilla**.  
+### Global User patches
+
+It is recommended to group globally applied Multi-slot Wine **User patches** into a single common package patch directory.  
+Where the directory ```/etc/portage/patches/app-emulation/wine-staging``` holds patches common to all versions of the package **wine-staging**. E.g.
+
+```
+-rw-r--r-- 1 root root 1.2K 18.09.2017 17:11 wine-2.0_d3d_swap_interval_extra_trace.patch.bak
+-rw-r--r-- 1 root root  276 17.07.2017 22:00 wine-allow_dnd_with_any_object.patch
+-rw-r--r-- 3 root root  710 28.01.2016 18:40 wine-block-nvidia-xrandr-error.patch
+-rw-r--r-- 1 root root  535 28.08.2017 17:40 wine-fallout4_dsound_udelay.patch
+-rw-r--r-- 3 root root 2.4K 05.07.2016 20:51 wine-support_systray_registry_toggle.patch
+-rw-r--r-- 1 root root 1.4K 19.07.2017 14:31 wine-winegcc-verbose.patch
+```
+The directory ```/etc/portage/patches/app-emulation/wine-vanilla``` holds patches common to all versions of the package **wine-vanilla**.
 Best suited to simple patches which only reference very stable parts of the Wine code-base.
 
-To handle patches that cover version ranges or a single version it is best to use slotted directories and symbolic links. E.g.
+### Version-specific User patches
+
+Version-specific (single version and version range) **User patches** should be seperated off and stored into slot-specific package version matching directories.  
+To handle patches that cover version ranges or a single version it is probably best to use a combination of slotted directories and symbolic links. E.g.
 
 ```
 ls -hl /etc/portage/patches/app-emulation/wine-staging\:2.11
@@ -135,8 +148,8 @@ lrwxrwxrwx 1 root root  63 11.07.2017 15:08 wine-2.0-msi-deferred-action-handlin
 ```
 
 Here the 2 **User patches** are only applied to version **2.11** of the **wine-staging** package.  
-The rebased ```wine-2.0-msi-deferred-action-handling.patch``` is applied, using a symbolic link to the original copy of the patch, to: ```=app-emulation/wine-staging-2.11```  
-The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to: ```=app-emulation/wine-staging-2.11```
+The rebased ```wine-2.0-msi-deferred-action-handling.patch``` is applied, using a symbolic link to the original copy of the patch, to the package version: ```=app-emulation/wine-staging-2.11```  
+The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to the package version: ```=app-emulation/wine-staging-2.11```
 
 **********************************************************************************************************************
 ## Differentiating Factors... AKA "you've just copied the Gentoo ebuilds to your Overlay - right?!!"
