@@ -50,7 +50,7 @@ Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main 
 
 As with most Gentoo packages the newer Multi-slot Wine packages support **User patches**. But now multiple versions of the same Wine package can be installed simultaneously.  
 It is recommended to group Multi-slot Wine **User patches** into a globally common set.  
-Version-specific (single version and version range) patches should be seperated off and stored into slot-specific package version matching directories.
+Version-specific (single version and version range) **User patches** should be seperated off and stored into slot-specific package version matching directories.
 
 As an extreme (!!) example:
 
