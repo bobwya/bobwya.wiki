@@ -22,7 +22,7 @@ virtual/wine:0 : Allows for any variant of Wine, regardless of slotting to fulfi
 ```
 
 **********************************************************************************************************************
-## Are the ::bobwya Overlay Wine packages compatible with the main ::gentoo Gentoo Portage Tree Wine Packages?
+## Are the ::bobwya Overlay Wine Packages compatible with the official Gentoo Portage Tree Wine Packages?
 ### In a word... NO!!
 
 The Wine packages in the **::bobwya Overlay** are _not_ compatible with the main **::gentoo** Wine packages.
