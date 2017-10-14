@@ -1,16 +1,56 @@
-# Customised Multi-slot and Single-slot Wine package set
+## Overview
+
 These packages are based heavily on NP's hard work - packaging Wine in the main Gentoo Portage tree. Thanks for his hardwork on this!
 Now Gentoo has the most awesome Wine support of any GNU/Linux distribution!
 
 Note: the **::bobwya Overlay** Wine packages _do_ _not_ support the **Gallium 9** / **D3D9** patchset. This is purely down to lack of a testing system, which doesn't use the Nvidia Proprietary graphics driver.
 
+**********************************************************************************************************************
+## Package Set Listing
 
+Full listing of all **::bobwya Overlay** Wine package set:
+
+```
+app-eselect/eselect-wine : Manage active Wine version for multislot Wine variants.
+app-emulation/wine:0 : Free implementation of Windows(tm) on Unix (single-slot version, supporting vanilla Wine & Wine Staging patchset).
+app-emulation/wine-desktop-common : Core desktop menu entries and icons for Wine (shared by all app-emulation/wine[-staging|-vanilla] packages).
+app-emulation/wine-gecko : A Mozilla Gecko based version of Internet Explorer for Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
+app-emulation/wine-mono : Wine Mono is a replacement for the .NET runtime and class libraries in Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
+app-emulation/wine-staging:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports Wine with Wine Staging patchset automatically applied).
+app-emulation/wine-vanilla:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports vanilla Wine).
+virtual/wine:0 : Allows for any variant of Wine, regardless of slotting to fulfill the dependencies traditionally fulfilled by the non-slotted, pre-variant, app-emulation/wine:0.
+```
+
+**********************************************************************************************************************
+## Are the ::bobwya Overlay Wine packages compatible with the main ::gentoo Gentoo Portage Tree Wine Packages?
+### In a word... NO!!
+
+The Wine packages in the **::bobwya Overlay** are _not_ compatible with the main **::gentoo** Wine packages.
+It is necessary to mask the main **::gentoo** Wine packages, e.g. for Multi-slot Wine support:
+
+```
+echo -e \
+'app-emulation/wine::gentoo\n'\
+'app-emulation/wine-any::gentoo\n'\
+'app-emulation/wine-d3d9::gentoo\n'\
+'app-emulation/wine-desktop-common::gentoo\n'\
+'app-emulation/wine-gecko::gentoo\n'\
+'app-emulation/wine-mono::gentoo\n'\
+'app-emulation/wine-staging::gentoo\n'\
+'app-emulation/wine-vanilla::gentoo\n'\
+'virtual/wine::gentoo\n'\
+  >> /etc/portage/package.mask/gentoo_wine
+```
+when using the **::bobwya** **Overlay** Multi-slot Wine packages.
+
+Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main **::gentoo** Gentoo Portage tree is not supported!
 
 **********************************************************************************************************************
 ## User patching with Multislot Wine
 
-As with most Gentoo packages the newer Multi-slot Wine packages support **User patches**. But now multiple versions of the same package can be installed simultaneously.
-It is recommended to group Multi-slot Wine **User patches** into a globally common set and seperate-off version-specific patches into slot-specific package matches directories.
+As with most Gentoo packages the newer Multi-slot Wine packages support **User patches**. But now multiple versions of the same Wine package can be installed simultaneously.  
+It is recommended to group Multi-slot Wine **User patches** into a globally common set.  
+Version-specific (single version and version range) patches should be seperated off and stored into slot-specific package version matching directories.
 
 As an extreme (!!) example:
 
@@ -81,9 +121,10 @@ drwxr-xr-x 2 root root 4.0K 11.07.2017 15:03 wine-vanilla:2.8/
 drwxr-xr-x 2 root root 4.0K 11.07.2017 15:03 wine-vanilla:2.9/
 drwxr-xr-x 2 root root 4.0K 22.07.2017 17:48 wine-vanilla:9999/
 ```
+
 Where the directory ```/etc/portage/patches/app-emulation/wine-staging``` holds patches common to all versions of the package **wine-staging**.   
 The directory ```/etc/portage/patches/app-emulation/wine-vanilla``` holds patches common to all versions of the package **wine-vanilla**.  
-Best suited to simple patches only referencing very stable parts of the Wine code base.
+Best suited to simple patches which only reference very stable parts of the Wine code-base.
 
 To handle patches that cover version ranges or a single version it is best to use slotted directories and symbolic links. E.g.
 
@@ -95,40 +136,6 @@ lrwxrwxrwx 1 root root  63 11.07.2017 15:08 wine-2.0-msi-deferred-action-handlin
 
 Here a rebased ```wine-2.0-msi-deferred-action-handling.patch``` is applied (using a symbolic link to the original copy) to version **2.11** of the **wine-staging** package (```=app-emulation/wine-staging-2.11```).  
 The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to version **2.11** of the **wine-staging** package (```=app-emulation/wine-staging-2.11```).
-
-**********************************************************************************************************************
-
-Full listing of all **::bobwya Overlay** Wine package set:
-```
-app-eselect/eselect-wine : Manage active Wine version for multislot Wine variants.
-app-emulation/wine:0 : Free implementation of Windows(tm) on Unix (single-slot version, supporting vanilla Wine & Wine Staging patchset).
-app-emulation/wine-desktop-common : Core desktop menu entries and icons for Wine (shared by all app-emulation/wine[-staging|-vanilla] packages).
-app-emulation/wine-gecko : A Mozilla Gecko based version of Internet Explorer for Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
-app-emulation/wine-mono : Wine Mono is a replacement for the .NET runtime and class libraries in Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
-app-emulation/wine-staging:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports Wine with Wine Staging patchset automatically applied).
-app-emulation/wine-vanilla:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports vanilla Wine).
-```
-
-**********************************************************************************************************************
-
-The Wine packages in the **::bobwya Overlay** are not compatible with the main **::gentoo** Wine packages.
-It is highly recommended to mask the main **::gentoo** Wine packages, e.g. for Multi-slot Wine support:
-
-```
-echo -e \
-'app-emulation/wine::gentoo\n'\
-'app-emulation/wine-any::gentoo\n'\
-'app-emulation/wine-d3d9::gentoo\n'\
-'app-emulation/wine-desktop-common::gentoo\n'\
-'app-emulation/wine-gecko::gentoo\n'\
-'app-emulation/wine-mono::gentoo\n'\
-'app-emulation/wine-staging::gentoo\n'\
-'app-emulation/wine-vanilla::gentoo\n'\
-'virtual/wine::gentoo\n'\
-  >> /etc/portage/package.mask/gentoo_wine
-```
-
-Using a mixture of Wine packages from **::bobwya** and **::gentoo** is not supported!
 
 **********************************************************************************************************************
 ## Differentiating Factors... AKA "you've just copied the Gentoo ebuilds to your Overlay - right?!!"
