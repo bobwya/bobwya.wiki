@@ -1,8 +1,139 @@
-### Customised Wine package set
+# Customised Multi-slot and Single-slot Wine package set
 These packages are based heavily on NP's hard work - packaging Wine in the main Gentoo Portage tree. Thanks for his hardwork on this!
 Now Gentoo has the most awesome Wine support of any GNU/Linux distribution!
 
 Note: the **::bobwya Overlay** Wine packages _do_ _not_ support the **Gallium 9** / **D3D9** patchset. This is purely down to lack of a testing system, which doesn't use the Nvidia Proprietary graphics driver.
+
+
+
+**********************************************************************************************************************
+## User patching with Multislot Wine
+
+As with most Gentoo packages the newer Multi-slot Wine packages support **User patches**. But now multiple versions of the same package can be installed simultaneously.
+It is recommended to group Multi-slot Wine **User patches** into a globally common set and seperate-off version-specific patches into slot-specific package matches directories.
+
+As an extreme (!!) example:
+
+```
+ls -hl /etc/portage/patches/app-emulation/
+drwxr-xr-x 2 root root 4.0K 04.10.2017 12:04 wine-staging/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:24 wine-staging:1.8/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:28 wine-staging:1.8.1/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:28 wine-staging:1.8.2/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:28 wine-staging:1.8.3/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:28 wine-staging:1.8.4/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:28 wine-staging:1.8.5/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:28 wine-staging:1.8.6/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.0/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.1/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.10/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.11/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.12/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.13/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.14/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.15/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.16/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.17/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.18/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.19/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.2/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.20/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.21/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.22/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.23/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.3/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.4/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.5/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.6/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.7/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.8/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:30 wine-staging:1.9.9/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:31 wine-staging:2.0/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:40 wine-staging:2.1/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:08 wine-staging:2.10/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:10 wine-staging:2.11/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:06 wine-staging:2.12/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:40 wine-staging:2.2/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:40 wine-staging:2.3/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:40 wine-staging:2.4/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:40 wine-staging:2.5/
+drwxr-xr-x 2 root root 4.0K 04.05.2017 13:40 wine-staging:2.6/
+drwxr-xr-x 2 root root 4.0K 16.05.2017 14:02 wine-staging:2.7/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:07 wine-staging:2.8/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:08 wine-staging:2.9/
+drwxr-xr-x 2 root root 4.0K 25.07.2017 22:46 wine-staging:9999/
+drwxr-xr-x 2 root root 4.0K 25.04.2017 16:10 wine-vanilla/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:08 wine-vanilla:1.9.23/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:1.9.24/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.0/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.0.1/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.1/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:03 wine-vanilla:2.10/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:03 wine-vanilla:2.11/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:11 wine-vanilla:2.12/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.2/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.3/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.4/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.5/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.6/
+drwxr-xr-x 2 root root 4.0K 06.05.2017 18:11 wine-vanilla:2.7/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:03 wine-vanilla:2.8/
+drwxr-xr-x 2 root root 4.0K 11.07.2017 15:03 wine-vanilla:2.9/
+drwxr-xr-x 2 root root 4.0K 22.07.2017 17:48 wine-vanilla:9999/
+```
+Where the directory ```/etc/portage/patches/app-emulation/wine-staging``` holds patches common to all versions of the package **wine-staging**.   
+The directory ```/etc/portage/patches/app-emulation/wine-vanilla``` holds patches common to all versions of the package **wine-vanilla**.  
+Best suited to simple patches only referencing very stable parts of the Wine code base.
+
+To handle patches that cover version ranges or a single version it is best to use slotted directories and symbolic links. E.g.
+
+```
+ls -hl /etc/portage/patches/app-emulation/wine-staging\:2.11
+lrwxrwxrwx 1 root root  63 11.07.2017 15:08 wine-2.0-msi-deferred-action-handling.patch -> ../wine-staging:2.0/wine-2.0-msi-deferred-action-handling.patch
+-rwxr-xr-x 1 root root 781 11.07.2017 15:10 wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch*
+```
+
+Here a rebased ```wine-2.0-msi-deferred-action-handling.patch``` is applied (using a symbolic link to the original copy) to version **2.11** of the **wine-staging** package (```=app-emulation/wine-staging-2.11```).  
+The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to version **2.11** of the **wine-staging** package (```=app-emulation/wine-staging-2.11```).
+
+**********************************************************************************************************************
+
+Full listing of all **::bobwya Overlay** Wine package set:
+```
+app-eselect/eselect-wine : Manage active Wine version for multislot Wine variants.
+app-emulation/wine:0 : Free implementation of Windows(tm) on Unix (single-slot version, supporting vanilla Wine & Wine Staging patchset).
+app-emulation/wine-desktop-common : Core desktop menu entries and icons for Wine (shared by all app-emulation/wine[-staging|-vanilla] packages).
+app-emulation/wine-gecko : A Mozilla Gecko based version of Internet Explorer for Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
+app-emulation/wine-mono : Wine Mono is a replacement for the .NET runtime and class libraries in Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
+app-emulation/wine-staging:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports Wine with Wine Staging patchset automatically applied).
+app-emulation/wine-vanilla:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports vanilla Wine).
+```
+
+**********************************************************************************************************************
+
+The Wine packages in the **::bobwya Overlay** are not compatible with the main **::gentoo** Wine packages.
+It is highly recommended to mask the main **::gentoo** Wine packages, e.g. for Multi-slot Wine support:
+
+```
+echo -e \
+'app-emulation/wine::gentoo\n'\
+'app-emulation/wine-any::gentoo\n'\
+'app-emulation/wine-d3d9::gentoo\n'\
+'app-emulation/wine-desktop-common::gentoo\n'\
+'app-emulation/wine-gecko::gentoo\n'\
+'app-emulation/wine-mono::gentoo\n'\
+'app-emulation/wine-staging::gentoo\n'\
+'app-emulation/wine-vanilla::gentoo\n'\
+'virtual/wine::gentoo\n'\
+  >> /etc/portage/package.mask/gentoo_wine
+```
+
+Using a mixture of Wine packages from **::bobwya** and **::gentoo** is not supported!
+
+**********************************************************************************************************************
+## Differentiating Factors... AKA "you've just copied the Gentoo ebuilds to your Overlay - right?!!"
+
+Wrong!
 
 Customisations, on top of the stock Gentoo ebuilds for: ```app-emulation/wine:0```; include:
 * Customised **winecfg** utility - with clearer **Wine**/**Wine Staging** version information displayed in the **about** tab.
@@ -41,43 +172,9 @@ Customisations, on top of the stock Gentoo package: ```app-eselect/eselect-wine`
 * Provides more detailed error messages.
 * Supports more verbose output about operations.
 * Handles specifying multiple Wine variants - for a larger set of **eselect wine** operations.
-* Handles simultaneous installation of _multiple_ live versions, of ```app-emulation/wine-staging:9999_p*``` / ```app-emulation/wine-vanilla:9999_p*``` - on a single system.
-* Live package versions of ```app-emulation/wine-staging:9999_p*``` / ```app-emulation/wine-vanilla:9999_p*``` stored **eselect** data includes Git metadata support (SHA-1 commit hash and Git commit date).
+* Handles simultaneous installation of _multiple_ live versions, of: ```app-emulation/wine-staging:9999_p*``` / ```app-emulation/wine-vanilla:9999_p*```; on a single system.
+* Live package versions of: ```app-emulation/wine-staging:9999_p*``` / ```app-emulation/wine-vanilla:9999_p*```; stored **eselect** data includes Git metadata support. Currently this metadata consists of the Wine Git tree SHA-1 commit hash and Wine Git commit date.
 * Avoids using shell globbing for symbolic link validity tests.
 * Features an unset option to allow detection and removal of hanging / orphaned symbolic links (associated with this module / not associated with any installed packages).
 * Allows creation of ```/usr/lib{32,64}/wine``` symbolic links to allow building 3rd party applications (e.g. **wineasio**) against any installed version of Wine.
 * Supplies a manual page entry.
-
-**********************************************************************************************************************
-
-Full listing of all **::bobwya Overlay** Wine package set:
-```
-app-eselect/eselect-wine : Manage active Wine version for multislot Wine variants.
-app-emulation/wine:0 : Free implementation of Windows(tm) on Unix (single-slot version, supporting vanilla Wine & Wine Staging patchset).
-app-emulation/wine-desktop-common : Core desktop menu entries and icons for Wine (shared by all app-emulation/wine[-staging|-vanilla] packages).
-app-emulation/wine-gecko : A Mozilla Gecko based version of Internet Explorer for Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
-app-emulation/wine-mono : Wine Mono is a replacement for the .NET runtime and class libraries in Wine (multi-slot version - shared by all app-emulation/wine[-staging|-vanilla] packages).
-app-emulation/wine-staging:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports Wine with Wine Staging patchset automatically applied).
-app-emulation/wine-vanilla:${PV} : Free implementation of Windows(tm) on Unix (multi-slot version, only supports vanilla Wine).
-```
-
-**********************************************************************************************************************
-
-The Wine packages in the **::bobwya Overlay** are not compatible with the main **::gentoo** Wine packages.
-It is highly recommended to mask the main **::gentoo** Wine packages, e.g.:
-
-```
-echo -e \
-'app-emulation/wine::gentoo\n'\
-'app-emulation/wine-any::gentoo\n'\
-'app-emulation/wine-d3d9::gentoo\n'\
-'app-emulation/wine-desktop-common::gentoo\n'\
-'app-emulation/wine-gecko::gentoo\n'\
-'app-emulation/wine-mono::gentoo\n'\
-'app-emulation/wine-staging::gentoo\n'\
-'app-emulation/wine-vanilla::gentoo\n'\
-'virtual/wine::gentoo\n'\
-  >> /etc/portage/package.mask/gentoo_wine
-```
-
-Using a mixture of Wine packages from **::bobwya** and **::gentoo** is not supported!
