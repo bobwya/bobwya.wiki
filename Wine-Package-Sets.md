@@ -6,9 +6,9 @@ Now Gentoo has the most awesome Wine support of any GNU/Linux distribution!
 Note: the **::bobwya Overlay** Wine packages _do_ _not_ support the **Gallium 9** / **D3D9** patchset. This is purely down to lack of a testing system, which doesn't use the Nvidia Proprietary graphics driver.
 
 **********************************************************************************************************************
-## Package Set Listing
+## Package Listing
 
-Full listing of all **::bobwya Overlay** Wine package set:
+Full listing of all **::bobwya Overlay** Wine packages:
 
 ```
 app-eselect/eselect-wine : Manage active Wine version for multislot Wine variants.
