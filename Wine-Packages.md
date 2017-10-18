@@ -48,7 +48,81 @@ Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main 
 **********************************************************************************************************************
 ## Using Multislot Wine
 
+The Gentoo patch **_p0**..**_p***N* **ebuild** subversioning is used as a hack to allow multiple installations of the *same* *version* of the ```app-emulation/wine-{staging,vanilla}``` packages. By default all the **9999** packages for ```app-emulation/wine-{staging,vanilla}``` have 9 symbolic links to the same base ebuild:
 
+```
+ls -hl wine-vanilla-9999*
+
+-rw-r--r-- 1 root root 26K Oct 18 18:41 wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p1.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p2.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p3.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p4.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p5.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p6.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p7.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p8.ebuild -> wine-vanilla-9999.ebuild
+lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p9.ebuild -> wine-vanilla-9999.ebuild
+```
+This allows a Gentoo Wine user to build 10 live versions of the ```app-emulation/wine-vanilla``` simultaneously - all against different Wine Git Commits. Obviously more symbolically linked patch versions can be created - if required - in a local Overlay.
+
+Set Wine Git Commits individually for each of the 10 live Wine versions to be installed:
+```
+# Set p0 version Wine Git Commit
+echo 'EGIT_WINE_COMMIT="7b38d4f9efd899a68d754b83b1b396929549a973"' >"/etc/portage/env/app-emulation/wine-vanilla:9999"
+...
+# Set p9 version Wine Git Commit
+echo 'EGIT_WINE_COMMIT="3b2fae0161aa15155cf76631a965ad0ad136b795"' >"/etc/portage/env/app-emulation/wine-vanilla:9999_p9"
+```
+
+Then emerge all 10 live versions of app-emulation/wine-vanilla simultaneously!
+```
+emerge -v wine-vanilla:9999 wine-vanilla:9999_p1 wine-vanilla:9999_p2 wine-vanilla:9999_p3 wine-vanilla:9999_p4 wine-vanilla:9999_p5 wine-vanilla:9999_p6 wine-vanilla:9999_p7 wine-vanilla:9999_p8
+```
+This might be useful for regression testing - where the Wine test has to be carried out manually at each bisection.
+
+List all available installed Wine versions:
+
+```
+eselect wine list
+
+Available 'wine' versions:
+  [1]   wine-vanilla-1.8
+  [2]   wine-staging-1.8.1
+  [3]   wine-staging-1.8.2
+  [4]   wine-staging-1.8.6
+  [5]   wine-staging-2.0
+  [6]   wine-vanilla-2.0.2
+  [7]   wine-vanilla-2.0.3_rc1
+  [8]   wine-vanilla-2.0.3_rc2
+  [9]   wine-staging-2.5
+  [10]  wine-staging-2.16
+  [11]  wine-staging-2.17
+  [12]  wine-vanilla-2.17
+  [13]  wine-vanilla-2.18
+  [14]  wine-vanilla-2.19
+  [15]  wine-staging-9999 *            Wed Oct 4 22:27:00 2017 +0200       9a53298eed493080fb132d0cd57fffa95b00b1ec
+  [16]  wine-vanilla-9999              Fri Oct 7 22:00:34 2016 +0200       b1387f9b18cd7e1ca1ddf54ff8ff6fe32c286f44
+  [17]  wine-staging-9999_p1           Mon Dec 19 20:08:23 2016 +0100      7b38d4f9efd899a68d754b83b1b396929549a973
+  [18]  wine-vanilla-9999_p1           Thu Jul 20 19:07:20 2017 +0200      3b2fae0161aa15155cf76631a965ad0ad136b795
+  [19]  wine-vanilla-9999_p2           Fri Jul 8 23:59:59 2016 +0900       abb221fa81b60f53c14f6864bbfb9453455aeeeb
+```
+
+To switch the main system Wine over to a specific version, e.g. **Wine** version **2.19**:
+```
+eselect wine set 18
+```
+or
+```
+eselect wine set wine-vanilla-2.19
+```
+referencing by the **eselect list number** *or* the Wine **package name**+**version** respectively.
+
+Purge specific ```app-emulation/wine-{staging,vanilla}``` packages, e.g. purge all **Wine Staging/Vanilla 9999** live versions:
+```
+eselect --brief wine list | awk -vregex='\-9999' '{ if ($1 ~ regex) { gsub("\-", ":"); sub("^wine:","wine-"); print $0; } }' | xargs emerge --depclean -v
+```
+This example uses **slots**, to reference the Wine packages, rather than **versions**. This avoids dealing with package revision numbering.
 
 **********************************************************************************************************************
 ## Multislot Wine Implementation
