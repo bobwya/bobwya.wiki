@@ -48,7 +48,8 @@ Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main 
 **********************************************************************************************************************
 ## Using Multislot Wine
 
-The Gentoo patch **_p0**..**_p***N* **ebuild** subversioning is used as a hack to allow multiple installations of the *same* *version* of the ```app-emulation/wine-{staging,vanilla}``` packages. By default all the **9999** packages for ```app-emulation/wine-{staging,vanilla}``` have 9 symbolic links to the same base ebuild:
+The **::bobwya** Overlay versions of the multislot ```app-emulation/wine-{staging,vanilla}``` packages supports an 'unofficial hack' to allow multiple installations of the *same* *version*, of Wine, to be installed simultaneously.
+The Gentoo **patch** **_p0**..**_p***n* **ebuild** sub-versioning is used purely to support this feature (i.e. *not* a very orthodox approach!) By default all the **9999** packages for ```app-emulation/wine-{staging,vanilla}``` have 9 symbolic links to the same base ebuild:
 
 ```
 ls -hl wine-vanilla-9999*
@@ -77,7 +78,9 @@ echo 'EGIT_WINE_COMMIT="3b2fae0161aa15155cf76631a965ad0ad136b795"' >"/etc/portag
 
 Then emerge all 10 live versions of app-emulation/wine-vanilla simultaneously!
 ```
-emerge -v wine-vanilla:9999 wine-vanilla:9999_p1 wine-vanilla:9999_p2 wine-vanilla:9999_p3 wine-vanilla:9999_p4 wine-vanilla:9999_p5 wine-vanilla:9999_p6 wine-vanilla:9999_p7 wine-vanilla:9999_p8
+emerge -v wine-vanilla:9999 wine-vanilla:9999_p1 wine-vanilla:9999_p2 wine-vanilla:9999_p3 \
+    wine-vanilla:9999_p4 wine-vanilla:9999_p5 wine-vanilla:9999_p6 wine-vanilla:9999_p7 \
+    wine-vanilla:9999_p8 wine-vanilla:9999_p9
 ```
 This might be useful for regression testing - where the Wine test has to be carried out manually at each bisection.
 
@@ -120,7 +123,9 @@ referencing by the **eselect list number** *or* the Wine **package name**+**vers
 
 Purge specific ```app-emulation/wine-{staging,vanilla}``` packages, e.g. purge all **Wine Staging/Vanilla 9999** live versions:
 ```
-eselect --brief wine list | awk -vregex='\-9999' '{ if ($1 ~ regex) { gsub("\-", ":"); sub("^wine:","wine-"); print $0; } }' | xargs emerge --depclean -v
+eselect --brief wine list \
+    | awk -vregex='\-9999' '{ if ($1 ~ regex) { gsub("\-", ":"); sub("^wine:","wine-"); print $0; } }' \
+    | xargs emerge --depclean -v
 ```
 This example uses **slots**, to reference the Wine packages, rather than **versions**. This avoids dealing with package revision numbering.
 
