@@ -146,15 +146,15 @@ Symbolic links are set for each variant - which point to an installed version of
 
 All ```app-eselect/eselect-wine``` data is stored in the directory: ```/etc/eselect/wine/``` (by default).  
 In this directory the stored ```app-eselect/eselect-wine``` data is:
-* ```/etc/eselect/wine/active```: **.ini** file storing single active Wine package version (for each Wine variant).
-* ```/etc/eselect/wine/installed```: **.ini** file storing all installed Wine package versions (for each Wine variant).
-* ```/etc/eselect/wine/${P}```: **.ini** metadata files for any installed ```=app-emulation/wine-{staging,vanilla}-9999``` packages (**P** = Package name and version for example **wine-staging-9999**).
-* ```/etc/eselect/wine/links/{wine,staging,vanilla}```: **.ini** metadata files for each Wine variant. Contains symbolic links within the following System directories:
- 1. ```/usr/include/```: Wine include header path
- 2. ```/usr/lib{32,64}```: Wine library paths
- 3. ```/usr/share/man```: Wine manual paths
- 4. ```/usr/share/applications```: Wine **.desktop** file path
- 5. ```/usr/bin```: Wine binaries (technically actually wrapper shell scripts)
+1. ```/etc/eselect/wine/active```: **.ini** file storing single active Wine package version (for each Wine variant).
+2. ```/etc/eselect/wine/installed```: **.ini** file storing all installed Wine package versions (for each Wine variant).
+3. ```/etc/eselect/wine/${P}```: **.ini** metadata file(s) for any installed ```=app-emulation/wine-{staging,vanilla}-9999``` packages (**P** = Package name and version for example **wine-staging-9999**).
+4. ```/etc/eselect/wine/links/{wine,staging,vanilla}```: **.ini** file for each Wine variant. Contains symbolic links within the following System directories:
+    * ```/usr/include/```: Wine include header path
+    * ```/usr/lib{32,64}```: Wine library paths
+    * ```/usr/share/man```: Wine manual paths
+    * ```/usr/share/applications```: Wine **.desktop** file path
+    * ```/usr/bin```: Wine binaries (technically actually wrapper shell scripts)
 
 **********************************************************************************************************************
 ## User patching with Multislot Wine
