@@ -133,6 +133,31 @@ eselect --brief wine list \
 ```
 This example uses **slots**, to reference the Wine packages, rather than **versions**. This avoids dealing with package revision numbering.
 
+Say you always want **Steam** to start using the currently active **Wine Staging** version - then you can use a custom **Steam.desktop** file:
+```
+[Desktop Entry]
+Name=Steam64
+Exec=env WINEPREFIX=" ... " /usr/bin/wine-staging C:\\\\windows\\\\command\\\\start.exe C\\:\\\\Program\\ Files\\ \\(x86\\)\\\\Steam\\\\Steam.exe -no-cef-sandbox
+TryExec=/usr/bin/wine-staging
+Terminal=false
+Type=Application
+StartupNotify=true
+Icon=10B4_steam.0
+Categories=X-Wine;Network;FileTransfer;Game;
+```
+or use a fixed **Wine Staging** package version (e.g. in this case ```app-emulation/wine-staging:9999```):
+```
+[Desktop Entry]
+Name=Steam64
+Exec=env WINEPREFIX=" ... " /usr/bin/wine-staging-9999 C:\\\\windows\\\\command\\\\start.exe C\\:\\\\Program\\ Files\\ \\(x86\\)\\\\Steam\\\\Steam.exe -no-cef-sandbox
+TryExec=/usr/bin/wine-staging-9999
+Terminal=false
+Type=Application
+StartupNotify=true
+Icon=10B4_steam.0
+Categories=X-Wine;Network;FileTransfer;Game;
+```
+
 **********************************************************************************************************************
 ## Multislot Wine Implementation
 
