@@ -67,7 +67,7 @@ lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p7.ebuild -> wine-vani
 lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p8.ebuild -> wine-vanilla-9999.ebuild
 lrwxrwxrwx 1 root root  24 Oct 18 18:41 wine-vanilla-9999_p9.ebuild -> wine-vanilla-9999.ebuild
 ```
-This allows a Gentoo Wine user to build 10 live versions of the ```app-emulation/wine-vanilla``` simultaneously - all against different Wine Git Commits. Obviously more symbolically linked patch versions can be created - if required - in a local Overlay.
+This allows a Gentoo Wine user to build 10 live versions of the ```app-emulation/wine-vanilla``` simultaneously - all compiled against different Wine Git Commits. Obviously more symbolically linked patch versions can be created - if required - in a local Overlay.
 
 Set Wine Git Commits individually for each of the 10 live Wine versions to be installed:
 ```
