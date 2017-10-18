@@ -46,6 +46,34 @@ when using the **::bobwya** **Overlay** Multi-slot Wine packages.
 Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main **::gentoo** Gentoo Portage tree is not supported!
 
 **********************************************************************************************************************
+## Using Multislot Wine
+
+
+
+**********************************************************************************************************************
+## Multislot Wine Implementation
+
+The package: ```virtual/wine:0```; is a placeholder package for Multislot Wine. Other packages can use to add a runtime dependency on a Wine package (either: ```app-emulation/wine-staging:${PV}``` or ```app-emulation/wine-vanilla:${PV}```).
+
+Wine is split into 3 variants:
+  * **wine**: Active main system Wine package (run wine with ```/usr/bin/wine```, etc.)
+  * **staging**: Active system Wine Staging package (run wine with ```/usr/bin/wine-staging```, etc.)
+  * **vanilla**: Active system Wine Vanilla package (run wine with ```/usr/bin/wine-vanilla```, etc.)
+Symbolic links are set for each variant - which point to an installed version of that specific package: ```app-emulation/wine-staging``` for the **staging** variant or ```app-emulation/wine-vanilla``` for the **vanilla** variant.  Symbolic links can be set for any installed Wine package (```app-emulation/wine-staging``` or ```app-emulation/wine-vanilla```) when using the variant **wine**.
+
+All ```app-eselect/eselect-wine``` data is stored in the directory: ```/etc/eselect/wine/``` (by default).  
+In this directory the stored ```app-eselect/eselect-wine``` data is:
+* ```/etc/eselect/wine/active```: **.ini** file storing single active Wine package version (for each Wine variant).
+* ```/etc/eselect/wine/installed```: **.ini** file storing all installed Wine package versions (for each Wine variant).
+* ```/etc/eselect/wine/${P}```: **.ini** metadata files for any installed ```=app-emulation/wine-{staging,vanilla}-9999``` packages (**P** = Package name and version for example **wine-staging-9999**).
+* ```/etc/eselect/wine/links/{wine,staging,vanilla}```: **.ini** metadata files for each Wine variant. Contains symbolic links within the following System directories:
+ 1. ```/usr/include/```: Wine include header path
+ 2. ```/usr/lib{32,64}```: Wine library paths
+ 3. ```/usr/share/man```: Wine manual paths
+ 4. ```/usr/share/applications```: Wine **.desktop** file path
+ 5. ```/usr/bin```: Wine binaries (technically actually wrapper shell scripts)
+
+**********************************************************************************************************************
 ## User patching with Multislot Wine
 
 As with most Gentoo packages the newer Multi-slot Wine packages support **User patches**. But now multiple versions of the same Wine package can be installed simultaneously.  
