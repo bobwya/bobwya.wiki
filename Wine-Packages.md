@@ -72,17 +72,19 @@ This allows a Gentoo Wine user to build 10 live versions of the ```app-emulation
 Set Wine Git Commits individually for each of the 10 live Wine versions to be installed:
 ```
 # Set p0 version Wine Git Commit
-echo 'EGIT_WINE_COMMIT="7b38d4f9efd899a68d754b83b1b396929549a973"' >"/etc/portage/env/app-emulation/wine-vanilla:9999"
+echo 'EGIT_WINE_COMMIT="7b38d4f9efd899a68d754b83b1b396929549a973"' \
+    >"/etc/portage/env/app-emulation/wine-vanilla:9999"
 ...
 # Set p9 version Wine Git Commit
-echo 'EGIT_WINE_COMMIT="3b2fae0161aa15155cf76631a965ad0ad136b795"' >"/etc/portage/env/app-emulation/wine-vanilla:9999_p9"
+echo 'EGIT_WINE_COMMIT="3b2fae0161aa15155cf76631a965ad0ad136b795"' \
+    >"/etc/portage/env/app-emulation/wine-vanilla:9999_p9"
 ```
 
 Then emerge all 10 live versions of app-emulation/wine-vanilla simultaneously!
 ```
-emerge -v wine-vanilla:9999 wine-vanilla:9999_p1 wine-vanilla:9999_p2 wine-vanilla:9999_p3 \
-    wine-vanilla:9999_p4 wine-vanilla:9999_p5 wine-vanilla:9999_p6 wine-vanilla:9999_p7 \
-    wine-vanilla:9999_p8 wine-vanilla:9999_p9
+emerge -v wine-vanilla:9999 wine-vanilla:9999_p1 wine-vanilla:9999_p2 \
+  wine-vanilla:9999_p3 wine-vanilla:9999_p4 wine-vanilla:9999_p5 wine-vanilla:9999_p6 \
+  wine-vanilla:9999_p7 wine-vanilla:9999_p8 wine-vanilla:9999_p9
 ```
 This might be useful for regression testing - where the Wine test has to be carried out manually at each bisection.
 
@@ -231,10 +233,11 @@ drwxr-xr-x 2 root root 4.0K 22.07.2017 17:48 wine-vanilla:9999/
 
 ### Global User patches
 
-It is recommended to group globally applied Multi-slot Wine **User patches** into a single common package patch directory.  
-Where the directory ```/etc/portage/patches/app-emulation/wine-staging``` holds patches common to all versions of the package **wine-staging**. E.g.
+It is recommended to group globally applied Multi-slot Wine **User patches** into a single unversioned, common package patch directory. E.g. for the package ```app-emulation/wine-staging```:
 
 ```
+ls -hl /etc/portage/patches/app-emulation/wine-staging
+
 -rw-r--r-- 1 root root 1.2K 18.09.2017 17:11 wine-2.0_d3d_swap_interval_extra_trace.patch.bak
 -rw-r--r-- 1 root root  276 17.07.2017 22:00 wine-allow_dnd_with_any_object.patch
 -rw-r--r-- 3 root root  710 28.01.2016 18:40 wine-block-nvidia-xrandr-error.patch
@@ -252,13 +255,14 @@ To handle patches that cover version ranges or a single version it is probably b
 
 ```
 ls -hl /etc/portage/patches/app-emulation/wine-staging\:2.11
+
 lrwxrwxrwx 1 root root  63 11.07.2017 15:08 wine-2.0-msi-deferred-action-handling.patch -> ../wine-staging:2.0/wine-2.0-msi-deferred-action-handling.patch
 -rwxr-xr-x 1 root root 781 11.07.2017 15:10 wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch*
 ```
 
-Here the 2 **User patches** are only applied to version **2.11** of the **wine-staging** package.  
-The rebased ```wine-2.0-msi-deferred-action-handling.patch``` is applied, using a symbolic link to the original copy of the patch, to the package version: ```=app-emulation/wine-staging-2.11```  
-The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to the package version: ```=app-emulation/wine-staging-2.11```
+Here the 2 **User patches** are only applied to ```=app-emulation/wine-staging-2.11```.  
+The rebased patch: ```wine-2.0-msi-deferred-action-handling.patch``` is applied - using a symbolic link to the original copy of the patch.
+The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-with-WS.patch``` is only applied to this specific Wine version.
 
 **********************************************************************************************************************
 ## Differentiating Factors... AKA "you've just copied the Gentoo ebuilds to your Overlay - right?!!"
