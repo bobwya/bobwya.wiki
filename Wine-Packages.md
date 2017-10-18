@@ -48,6 +48,8 @@ Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main 
 **********************************************************************************************************************
 ## Using Multislot Wine
 
+This section details a few of the quirks of managing multi-slot Wine packages.
+
 The **::bobwya** Overlay versions of the multislot ```app-emulation/wine-{staging,vanilla}``` packages supports an 'unofficial hack' to allow multiple installations of the *same* *version*, of Wine, to be installed simultaneously.
 The Gentoo **patch** **_p0**..**_p***n* **ebuild** sub-versioning is used purely to support this feature (i.e. *not* a very orthodox approach!) By default all the **9999** packages for ```app-emulation/wine-{staging,vanilla}``` have 9 symbolic links to the same base ebuild:
 
