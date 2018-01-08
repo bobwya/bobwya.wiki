@@ -22,11 +22,11 @@ virtual/wine:0 : Allows for any variant of Wine, regardless of slotting to fulfi
 ```
 
 **********************************************************************************************************************
-## Are the ::bobwya Overlay Wine Packages compatible with the official Gentoo Portage Tree Wine Packages?
+## Are the ::bobwya Overlay Wine Packages compatible with the official Gentoo Portage Tree and ::wine Overlay Wine Packages?
 ### In a word... NO!!
 
 The Wine packages in the **::bobwya Overlay** are _not_ compatible with the main **::gentoo** Wine packages.
-It is necessary to mask the main **::gentoo** Wine packages, e.g. for Multi-slot Wine support:
+It is necessary to mask the main **::gentoo** (and **::wine** Overlay - if installed) Wine packages, e.g. for Multi-slot Wine support:
 
 ```
 echo -e \
@@ -40,10 +40,22 @@ echo -e \
 'app-emulation/wine-vanilla::gentoo\n'\
 'virtual/wine::gentoo\n'\
   >> /etc/portage/package.mask/gentoo_wine
+
+echo -e \
+'app-emulation/wine::wine\n'\
+'app-emulation/wine-any::wine\n'\
+'app-emulation/wine-d3d9::wine\n'\
+'app-emulation/wine-desktop-common::wine\n'\
+'app-emulation/wine-gecko::wine\n'\
+'app-emulation/wine-mono::wine\n'\
+'app-emulation/wine-staging::wine\n'\
+'app-emulation/wine-vanilla::wine\n'\
+'virtual/wine::wine\n'\
+  >> /etc/portage/package.mask/wine
 ```
 when using the **::bobwya** **Overlay** Multi-slot Wine packages.
 
-Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main **::gentoo** Gentoo Portage tree is not supported!
+Using a mixture of Wine packages from the **::bobwya** **Overlay** and the main **::gentoo** Gentoo Portage tree and/or the **::wine** Overlay is not supported!
 
 **********************************************************************************************************************
 ## Using Multislot Wine
