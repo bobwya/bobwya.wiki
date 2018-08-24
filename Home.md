@@ -12,7 +12,6 @@ Gentoo Overlay containing various packages I have been unable to find @ [Gentoo 
 * media-video/h264enc : [h264enc is an advanced and powerful interactive menu-driven shell script written for the GNU/Linux operating system to encode video files.](http://h264enc.sourceforge.net/)
 * net-dialup/dterm : [dterm is a simple terminal emulator for serial connections.](http://www.knossos.net.nz/resources/free-software/dterm/)
 * net-dns/ndjbdns : [Fork of djbdns, a collection of DNS client/server software.](http://pjp.dgplug.org/ndjbdns/index.html)
-* net-p2p/eiskaltdcpp : [EiskaltDC++ is a cross-platform program that uses the Direct Connect and ADC protocols.](https://github.com/eiskaltdcpp/eiskaltdcpp)
 * sys-apps/cpuid : [Utility to get detailed information about CPU(s) using the CPUID instruction.](http://www.etallen.com/cpuid.html)
 * sys-apps/hw-probe : [A tool to probe system hardware, check operability and upload results.](https://github.com/linuxhw/hw-probe)
 *sys-fs/exfat-nofuse : [Non-fuse kernel driver for exFat and VFat file systems.](https://github.com/dorimanx/exfat-nofuse)
