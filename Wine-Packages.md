@@ -85,7 +85,6 @@ Then you can re-emerge the **::bobwya** Wine packages safely! As in:
 ```
 # re-emerge your saved list of Wine variant packages
 cat "/root/wine_package_list.txt" | xargs emerge -v
-equery -q list -F'=$cpv' wine-gecko wine-mono | xargs emerge --depclean --verbose
 emerge -v virtual/wine
 emerge -v app-emulation/winetricks
 ```
