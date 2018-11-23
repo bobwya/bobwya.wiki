@@ -98,6 +98,8 @@ emerge -v app-emulation/winetricks
 
 The ```app-emulation/wine-{staging,vanilla}``` packages are fully compatible with the third party  project. Simply ensure that you build these packages with the **+vulkan** USE flag and that you using a recent version of ```app-emulation/wine-{staging,vanilla}``` (≥**3.19**) - to get full DXVK support (e.g. supporting Vulkan texture streaming).
 
+Also see: [Github: pchome/dxvk-gentoo-overlay](https://github.com/pchome/dxvk-gentoo-overlay)
+for the complementary Overlay. The **dxvk-gentoo-overlay::** has native ebuilds for **DXVK** (using **winelib**).
 
 **********************************************************************************************************************
 ## Using Multislot Wine
