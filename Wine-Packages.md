@@ -3,7 +3,7 @@
 These packages are based heavily on NP's hard work - packaging Wine in the main Gentoo Portage tree. Thanks for his hardwork on this!
 Now Gentoo has the most awesome Wine support of any GNU/Linux distribution!
 
-Note: the **::bobwya Overlay** Wine packages _do_ _not_ support the **Gallium 9** / **D3D9** patchset. I only have systems with pure Nvidia graphics (proprietary) or Intel iGPU graphics (open source driver) available for testing. If anyone wants to volunteer as a testing "guinea-pig"... :-)
+Note: the **::bobwya Overlay** Wine packages _do_ _not_ support the **Gallium 9** / **D3D9** patchset. I only have systems with pure Nvidia graphics (proprietary) or Intel iGPU graphics (open source driver) available for testing. But you can use the stand-alone [Gentoo gallium-nine-standalone package](https://packages.gentoo.org/packages/app-emulation/gallium-nine-standalone), with the Wine packages in this Overlay.
 
 Currently supported packages in this set:
 * app-eselect/eselect-wine : [Gentoo eselect module for switching between active versions of multislot app-emulation/wine* packages](https://github.com/bobwya/eselect-wine).
