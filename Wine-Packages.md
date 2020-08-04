@@ -3,8 +3,6 @@
 These packages are based heavily on NP's hard work - packaging Wine in the main Gentoo Portage tree. Thanks for his hardwork on this!
 Now Gentoo has the most awesome Wine support of any GNU/Linux distribution!
 
-Note: the **::bobwya Overlay** Wine packages _do_ _not_ support the **Gallium 9** / **D3D9** patchset. I only have systems with pure Nvidia graphics (proprietary) or Intel iGPU graphics (open source driver) available for testing. But you can use the stand-alone [Gentoo gallium-nine-standalone package](https://packages.gentoo.org/packages/app-emulation/gallium-nine-standalone), with the Wine packages in this Overlay.
-
 Currently supported packages in this set:
 * app-eselect/eselect-wine : [Gentoo eselect module for switching between active versions of multislot app-emulation/wine* packages](https://github.com/bobwya/eselect-wine).
 * app-emulation/vkd3d : [D3D12 to Vulkan translation library](https://source.winehq.org/git/vkd3d.git/).
@@ -38,26 +36,23 @@ virtual/wine:0 : Allows for any variant of Wine, regardless of slotting to fulfi
 ## Are the ::bobwya Overlay Wine Packages compatible with the ::gentoo and/or ::wine Overlay Wine Packages?
 ### In a word... NO!!
 
-The Wine packages in the **::bobwya Overlay** are _not_ compatible with the main **::gentoo** Wine packages or the **::wine** Overlay Wine packages.
+The Wine packages in the **::bobwya** Overlay are _not_ compatible with the main **::gentoo** Wine packages or the **::wine** Overlay Wine packages.
 
-I would therefore _highly_ recommend purging _all_ your currently installed Wine variant, and wine-helper packages:
+I would therefore _highly_ recommend purging _all_ your currently installed Wine variant and support packages:
 ```
 # save your currently installed list of Wine variant packages
-eselect --brief wine list | sed 's/-/:/2' | egrep '^wine-(vanilla|staging)' > "/root/wine_package_list.txt" 
-eselect --brief wine list | sed 's/-/:/2' | xargs emerge --depclean --verbose
+eselect --brief wine list | sed 's/-/:/2' > "/root/wine_package_list.txt"
+emerge --depclean --verbose app-emulation/winetricks
+emerge --depclean --verbose virtual/wine
+xargs --arg-file "/root/wine_package_list.txt" --depclean --verbose
 equery -q list -F'=$cpv' wine-gecko wine-mono | xargs emerge --depclean --verbose
-emerge --depclean app-emulation/winetricks
-emerge --depclean virtual/wine
 rm -rf "/etc/eselect/wine"
 ```
-Notice I have to drop any installed ```app-emulation/wine-any``` or ```app-emulation/wine-d3d9``` you may have installed. These packages have no directly corresponding Wine variant in the **::bobwya** Overlay. :-(
 
 It is necessary to mask the main **::gentoo**, and **::wine** Overlay - if installed, Wine packages, e.g. for Multi-slot Wine support:
 
 ```
 echo -e \
-'app-emulation/wine-any::gentoo\n'\
-'app-emulation/wine-d3d9::gentoo\n'\
 'app-emulation/wine-desktop-common::gentoo\n'\
 'app-emulation/wine-gecko::gentoo\n'\
 'app-emulation/wine-mono::gentoo\n'\
@@ -68,8 +63,6 @@ echo -e \
   >> /etc/portage/package.mask/gentoo_wine
 
 echo -e \
-'app-emulation/wine-any::wine\n'\
-'app-emulation/wine-d3d9::wine\n'\
 'app-emulation/wine-desktop-common::wine\n'\
 'app-emulation/wine-gecko::wine\n'\
 'app-emulation/wine-mono::wine\n'\
@@ -96,10 +89,19 @@ emerge -v app-emulation/winetricks
 
 [DXVK is a Vulkan-based D3D11 and D3D10 implementation for Linux / Wine](https://github.com/doitsujin/dxvk).
 
-The ```app-emulation/wine-{staging,vanilla}``` packages are fully compatible with the third party  project. Simply ensure that you build these packages with the **+vulkan** USE flag and that you using a recent version of ```app-emulation/wine-{staging,vanilla}``` (≥**3.19**) - to get full DXVK support (e.g. supporting Vulkan texture streaming).
+The ```app-emulation/wine-{staging,vanilla}``` packages are fully compatible with the third party  project. Simply ensure that you build these packages with the **+vulkan** USE flag and that you using a recent version of ```app-emulation/wine-{staging,vanilla}``` (≥**4.5**) - to get full DXVK support.
 
-Also see: [Github: pchome/dxvk-gentoo-overlay](https://github.com/pchome/dxvk-gentoo-overlay)
-for the complementary Overlay. The **dxvk-gentoo-overlay::** has native ebuilds for **DXVK** (using **winelib**).
+The ::bobwya Overlay has a stand-alone ```app-emulation/dxvk``` package - to build **DXVK** - using the Gentoo **mingw64** cross-compiler. The DLL's built by this package can be installed selectively into any specified **WINEPREFIX**, using the bundled ```dxvk-setup``` script.
+
+**********************************************************************************************************************
+## Gallium 9 Compatibility
+
+Note: at present you can use the stand-alone [Gentoo gallium-nine-standalone package](https://packages.gentoo.org/packages/app-emulation/gallium-nine-standalone), with the Wine packages in this Overlay to support **Gallium 9**. This package may be added in the future, to the **::bobwya** Overlay, as I now have a desktop system with an AMD graphics card.
+
+**********************************************************************************************************************
+## Faudio Compatibility
+
+A stand-alone ```app-emulation/faudio``` package is supplied in the **::bobwya** Overlay. The ```app-emulation/wine-{staging,vanilla}``` (≥**4.3**) packages can (optionally) be built with **Faudio** support. This provides better audio compatibility, for many Windows games.
 
 **********************************************************************************************************************
 ## Using Multislot Wine
@@ -161,7 +163,7 @@ lrwxrwxrwx 1 root root  26 Nov  8 13:55 wine-vanilla-3.9_p1-r6.ebuild -> wine-va
 -rw-r--r-- 1 root root 31K Nov  8 13:55 wine-vanilla-9999.ebuild
 lrwxrwxrwx 1 root root  24 Nov  8 13:55 wine-vanilla-9999_p1.ebuild -> wine-vanilla-9999.ebuild
 ```
-This allows a Gentoo Wine user to build 2 different versions of the ```app-emulation/wine-vanilla``` package simultaneously - all compiled (ponetially with different USE flags, etc.). The 2 live 9999 ebuilds can, in addition, be built against different Wine Git Commits. Obviously more symbolically linked patch versions can be created - if required - in a local Overlay on your system.
+This allows a Gentoo Wine user to build 2 different versions of the ```app-emulation/wine-vanilla``` package simultaneously - all compiled (potentially with different USE flags, etc.). The 2 live 9999 ebuilds can, in addition, be built against different Wine Git Commits. Obviously more symbolically linked patch versions can be created - if required - in a local Overlay on your system.
 
 Set Wine Git Commits individually for each of the 10 live Wine versions to be installed:
 ```
@@ -396,7 +398,7 @@ Best suited to simple patches which only reference very stable parts of the Wine
 
 ### Version-specific User patches
 
-Version-specific (single version and version range) **User patches** should be seperated off and stored into slot-specific package version matching directories.  
+Version-specific (single version and version range) **User patches** should be split off and stored into slot-specific package version matching directories.
 To handle patches that cover version ranges or a single version it is probably best to use a combination of slotted directories and symbolic links. E.g.
 
 ```
@@ -416,11 +418,8 @@ The patch: ```wine-staging-2.11-ws2_32-Set-return-size-when-calling-WSAIoctl-wit
 Wrong!
 
 * I've put hours of work developing a more robust, customised version of the ```app-eselect/eselect-wine``` module,
-  including writing a manpage.
-* I've put hours of work rebasing both the **wine-esync** and **wine-pba** patchsets, so these apply _cleanly_ i.e.
-  without any _fuzzing_ (= _bad_!!) on all recent versions of the: ```>=app-emulation/wine-staging-3.3```
-  and ```>=app-emulation/wine-vanilla-3.0_rc1``` packages.
-* The ```app-emulation/wine-desktop-common``` package also has hours worth of customisations. These include better
+  with documentation.
+* The ```app-emulation/wine-desktop-common``` package also has a lot of customisations. These include better
   locale support the .desktop launchers, improved extraction of the stock Wine icons. A python script was written to
   process the bundled Wine icons and to generate these customised desktop launchers automatically.
 
