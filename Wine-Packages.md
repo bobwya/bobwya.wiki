@@ -437,8 +437,6 @@ Customisations, on top of the stock Gentoo ebuilds for: ```app-emulation/wine-st
 * Supports all **Wine Staging** releases back to version 1.8.
   Uses custom Gentoo 11-part patchset: ```wine-1.8-gstreamer-1.0_{01,02,03,04,05,06,07,08,09,10,11}.patch``` to provide: GStreamer 1.0 support; for all these older versions of **Wine Staging**.
   Includes various additional backported patches to allow building **Wine Staging** against newer system libraries.
-* Includes a USE flag **+esync**, for the third-party **wine-esync** patchset (```>=app-emulation/wine-staging-3.3```)
-* Includes a USE flag **+pba**, for the third-party **wine-pba** patchset (```>=app-emulation/wine-staging-3.3```)
 * Supports live building against **Wine Staging** Git commits or branches. Use the env variables: **EGIT_OVERRIDE_BRANCH_WINE_STAGING_WINE_STAGING** or **EGIT_OVERRIDE_COMMIT_WINE_STAGING_WINE_STAGING** to respectively override the live Git Branch or the live Git Commit for the Wine Staging Git tree.
 * Supports live building against **Wine** Git commits or branches. In the event that **Wine Staging** is unsupported for the specified commit - a helper utility will walk the **Wine** and **Wine Staging** Git trees. This helper utility will determine (automatically) the closest (date/time based) **Wine** Git commit which supports the **Wine Staging** patchset. Use the env variables: **EGIT_OVERRIDE_BRANCH_WINE** or **EGIT_OVERRIDE_COMMIT_WINE** to respectively override the live Git Branch or the live Git Commit for the Wine Git tree.
 
@@ -447,8 +445,6 @@ Customisations, on top of the stock Gentoo ebuilds for: ```app-emulation/wine-va
 * Supports all **Wine** releases back to version 1.8.
   Uses custom Gentoo 11-part patchset: ```wine-1.8-gstreamer-1.0_{01,02,03,04,05,06,07,08,09,10,11}.patch``` to provide: GStreamer 1.0 support; for all these older versions of **Wine**.
   Includes various additional backported patches to allow building **Wine** against newer system libraries.
-* Includes a USE flag **+esync**, for the third-party **wine-esync** patchset (```>=app-emulation/wine-vanilla-3.0_rc1```)
-* Includes a USE flag **+pba**, for the third-party **wine-pba** patchset (```>=app-emulation/wine-vanilla-3.0_rc1```)
 * Supports **Wine** Release Candidate versions (which are typically not included in the main Gentoo Overlay).
 * Supports live building against **Wine** Git commits or branches. In an identical manner to the stock **::gentoo** and **:wine** ```app-emulation/wine-vanilla``` packages. Use the env variables: **EGIT_OVERRIDE_BRANCH_WINE** or **EGIT_OVERRIDE_COMMIT_WINE** to respectively override the live Git Branch or the live Git Commit for the Wine Git tree.
 
