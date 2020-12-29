@@ -1,1 +1,1 @@
-![Gentoo Meme](https://i.warosu.org/data/g/img/0496/31/1439390414167.jpg)
+![Gentoo Meme](https://i.redd.it/880lg5myhc421.jpg)
